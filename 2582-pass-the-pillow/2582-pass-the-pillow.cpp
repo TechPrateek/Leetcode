@@ -1,16 +1,12 @@
 class Solution {
 public:
     int passThePillow(int n, int time) {
-        int pos = 1;
-        int dir = 1;
+        int round = time / (n - 1);
+        int rem = time % (n - 1);
 
-        while(time--) {
-            pos += dir;
-
-            if(pos == n || pos == 1) {
-                dir = -dir;
-            }
+        if(round % 2 == 0) {
+            return 1 + rem;
         }
-        return pos;
+        return n - rem;
     }
 };
